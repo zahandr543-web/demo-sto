@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гараж №7, СТО: демо-концепт</title>
+<meta name="description" content="Демо-концепт сайту для автосервісу: послуги з цінами, онлайн-запис, відгуки й контакти.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131518; --panel:#1b1e23; --panel-2:#22262c; --line:#2e333b;
+  --ink:#f2f3f5; --muted:#a3a9b3; --accent:#ff6a1a; --accent-soft:#ffb38a; --ok:#5ed39a; --bad:#ef7a6b;
+  --display:"Unbounded","Arial Black",sans-serif; --body:"Manrope","Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.demo{background:var(--accent);color:#1a0d05;font-size:14px;padding:8px 0;text-align:center}
+.demo b{font-weight:800}
+
+header.top{position:sticky;top:0;z-index:10;background:rgba(19,21,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#1a0d05;font-size:18px}
+.brand b{font-family:var(--display);font-size:18px;letter-spacing:.02em}
+nav.menu{display:flex;gap:22px}
+nav.menu a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+nav.menu a:hover{color:var(--ink)}
+.call{text-decoration:none;font-weight:800;white-space:nowrap;border:1.5px solid var(--accent);border-radius:999px;padding:8px 16px;font-size:15px}
+.call:hover{background:var(--accent);color:#1a0d05}
+@media (max-width:820px){nav.menu{display:none}}
+
+.hero{padding:64px 0 56px;background:radial-gradient(90% 120% at 100% 0%,rgba(255,106,26,.18) 0%,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{color:var(--accent-soft);font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:14px 0 18px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{margin:0;color:var(--muted);font-size:19px;max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);color:#1a0d05}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.dot.open{background:var(--ok)}.dot.closed{background:var(--bad)}
+.card-rate{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:18px}
+.rate{display:flex;align-items:baseline;gap:12px}
+.rate b{font-family:var(--display);font-size:56px;line-height:1}
+.stars{color:#ffc24a;letter-spacing:2px;font-size:20px}
+.rate small{display:block;color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:var(--panel-2);border-radius:14px;padding:14px}
+.fact b{display:block;font-family:var(--display);font-size:22px}
+.fact span{font-size:14px;color:var(--muted)}
+
+.sec{padding:64px 0}
+.sec.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(26px,4.5vw,38px)}
+.sec .sub{color:var(--muted);margin:10px 0 30px;max-width:62ch}
+
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sec.alt .pcard{background:var(--bg)}
+.pcard h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pcard h3 i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,106,26,.15);display:grid;place-items:center;font-size:18px}
+.pcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pcard li{display:flex;align-items:baseline;gap:8px;font-size:15.5px}
+.pcard li .n{flex:0 1 auto}
+.pcard li .d{flex:1 1 auto;border-bottom:1px dotted #4a505a;transform:translateY(-4px);min-width:10px}
+.pcard li .p{flex:0 0 auto;font-weight:800;color:var(--accent-soft);font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted);margin-top:20px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:40px;color:var(--accent);display:block;line-height:1;margin-bottom:12px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.why div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.why b{display:block;font-size:17px;margin-bottom:4px}
+.why span{color:var(--muted);font-size:15px}
+
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px}
+.rev p{margin:0}
+.rev .who{color:var(--muted);font-size:14px}
+
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:820px){.book .wrap{grid-template-columns:1fr}}
+form.f{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field input,.field select{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--accent);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{margin:0;font-size:14px;color:var(--muted);min-height:1.4em}
+.contacts{display:grid;gap:14px}
+.cbox{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.cbox h3{font-size:16px;margin-bottom:6px}
+.cbox p{margin:0;color:var(--muted)}
+.cbox a.lnk{color:var(--accent-soft);font-weight:700}
+table.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+table.hours td{padding:5px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+table.hours td:last-child{text-align:right}
+table.hours tr.today td{color:var(--ink);font-weight:800}
+
+footer{padding:30px 0 90px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:none}
+@media (max-width:820px){.fab{display:inline-flex}}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note"><div class="wrap"><b>Демо-концепт</b> сайту для автосервісу. Назва, ціни, відгуки й контакти умовні: на вашому сайті будуть ваші.</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><span class="logo">7</span><b>ГАРАЖ №7</b></a>
+    <nav class="menu" aria-label="Розділи">
+      <a href="#prices">Послуги й ціни</a>
+      <a href="#how">Як працюємо</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#book">Запис і контакти</a>
+    </nav>
+    <a class="call" href="tel:+380670000000">+38 (067) 000-00-00</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Автосервіс · ремонт будь-яких марок</span>
+      <h1>Ремонт авто <span>без сюрпризів</span> у рахунку</h1>
+      <p class="lead">Спершу діагностика й чесна ціна, потім ремонт. Нічого зайвого не робимо без вашої згоди, а замінені деталі віддаємо вам у руки.</p>
+      <div class="btns">
+        <a class="btn primary" href="#book">Записатися на ремонт</a>
+        <a class="btn ghost" href="#prices">Подивитися ціни</a>
+      </div>
+      <div class="status"><span class="dot" id="dot"></span><span id="statusText">Пн–Пт 09:00–19:00, Сб 09:00–15:00</span></div>
+    </div>
+    <aside class="card-rate" aria-label="Рейтинг">
+      <div class="rate"><b>4,9</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>рейтинг у Google Maps</small></div></div>
+      <div class="facts">
+        <div class="fact"><b>12 років</b><span>досвіду майстрів</span></div>
+        <div class="fact"><b>6 місць</b><span>для ремонту</span></div>
+        <div class="fact"><b>30 хв</b><span>діагностика ходової</span></div>
+        <div class="fact"><b>Гарантія</b><span>на роботу й деталі</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec alt" id="prices">
+  <div class="wrap">
+    <h2>Послуги й ціни</h2>
+    <p class="sub">Ціни за роботу, без вартості деталей. Точну суму скажемо після діагностики, до початку ремонту.</p>
+    <div class="prices">
+      <article class="pcard"><h3><i aria-hidden="true">🔍</i>Діагностика</h3><ul>
+        <li><span class="n">Комп'ютерна діагностика</span><span class="d"></span><span class="p">від 500 грн</span></li>
+        <li><span class="n">Діагностика ходової</span><span class="d"></span><span class="p">від 300 грн</span></li>
+        <li><span class="n">Огляд перед купівлею авто</span><span class="d"></span><span class="p">від 800 грн</span></li>
+      </ul></article>
+      <article class="pcard"><h3><i aria-hidden="true">🛢️</i>Технічне обслуговування</h3><ul>
+        <li><span class="n">Заміна мастила й фільтра</span><span class="d"></span><span class="p">від 300 грн</span></li>
+        <li><span class="n">Заміна повітряного фільтра</span><span class="d"></span><span class="p">від 100 грн</span></li>
+        <li><span class="n">Заміна свічок запалювання</span><span class="d"></span><span class="p">від 300 грн</span></li>
+      </ul></article>
+      <article class="pcard"><h3><i aria-hidden="true">🛞</i>Ходова й гальма</h3><ul>
+        <li><span class="n">Заміна гальмівних колодок (вісь)</span><span class="d"></span><span class="p">від 400 грн</span></li>
+        <li><span class="n">Заміна амортизатора</span><span class="d"></span><span class="p">від 600 грн</span></li>
+        <li><span class="n">Розвал-сходження</span><span class="d"></span><span class="p">від 600 грн</span></li>
+      </ul></article>
+      <article class="pcard"><h3><i aria-hidden="true">⚙️</i>Двигун і шиномонтаж</h3><ul>
+        <li><span class="n">Заміна ременя ГРМ</span><span class="d"></span><span class="p">від 1 800 грн</span></li>
+        <li><span class="n">Шиномонтаж R13–R16 (комплект)</span><span class="d"></span><span class="p">від 800 грн</span></li>
+        <li><span class="n">Заправка кондиціонера</span><span class="d"></span><span class="p">від 700 грн</span></li>
+      </ul></article>
+    </div>
+    <p class="note">Не знайшли свою послугу? Напишіть у Viber, відповімо за 15 хвилин у робочий час.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>Як працюємо</h2>
+    <p class="sub">Чотири кроки, і ви завжди знаєте, що відбувається з вашим авто.</p>
+    <div class="steps">
+      <div class="step"><h3>Запис</h3><p>Залишаєте заявку на сайті або пишете у Viber. Підбираємо зручний час.</p></div>
+      <div class="step"><h3>Діагностика</h3><p>Шукаємо причину й надсилаємо фото або відео несправності.</p></div>
+      <div class="step"><h3>Погодження</h3><p>Називаємо точну ціну. Без вашого «так» нічого не робимо.</p></div>
+      <div class="step"><h3>Ремонт і гарантія</h3><p>Ремонтуємо, віддаємо старі деталі й даємо гарантію на роботу.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Чому обирають нас</h2>
+    <p class="sub">Те, за що клієнти повертаються знову.</p>
+    <div class="why">
+      <div><b>Чесна ціна</b><span>Сума після діагностики не росте посеред ремонту.</span></div>
+      <div><b>Фото й відео</b><span>Показуємо несправність, щоб ви бачили, за що платите.</span></div>
+      <div><b>Деталі на вибір</b><span>Оригінал або якісний аналог під ваш бюджет.</span></div>
+      <div><b>Зона очікування</b><span>Кава й Wi-Fi, поки майстер працює.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <h2>Відгуки клієнтів</h2>
+    <p class="sub">Тут будуть справжні відгуки з вашої сторінки в Google Maps. Нижче приклади, як вони виглядатимуть.</p>
+    <div class="reviews">
+      <article class="rev"><span class="stars" aria-label="5 з 5">★★★★★</span><p>Приклад відгуку: «Зробили діагностику, показали все на відео, назвали ціну й не перевищили її».</p><span class="who">Приклад · Google Maps</span></article>
+      <article class="rev"><span class="stars" aria-label="5 з 5">★★★★★</span><p>Приклад відгуку: «Записався через сайт на суботу, машину забрав того ж дня».</p><span class="who">Приклад · Google Maps</span></article>
+      <article class="rev"><span class="stars" aria-label="5 з 5">★★★★★</span><p>Приклад відгуку: «Віддали старі колодки, пояснили, чому треба було міняти».</p><span class="who">Приклад · Google Maps</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt book" id="book">
+  <div class="wrap">
+    <form class="f" id="bookForm" novalidate>
+      <h2 style="font-size:26px">Записатися на ремонт</h2>
+      <div class="field"><label for="f-name">Ім'я</label><input id="f-name" autocomplete="name" placeholder="Наприклад, Олександр"></div>
+      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+380"></div>
+      <div class="row2">
+        <div class="field"><label for="f-car">Авто</label><input id="f-car" placeholder="Марка, модель, рік"></div>
+        <div class="field"><label for="f-date">Бажаний день</label><input id="f-date" type="date"></div>
+      </div>
+      <div class="field"><label for="f-srv">Що потрібно</label>
+        <select id="f-srv"><option>Діагностика</option><option>Технічне обслуговування</option><option>Ходова й гальма</option><option>Двигун</option><option>Шиномонтаж</option><option>Інше</option></select>
+      </div>
+      <button class="btn primary" type="submit">Надіслати заявку</button>
+      <p class="msg" id="f-msg" role="status">Це демо: заявка нікуди не надсилається. На справжньому сайті вона миттєво приходитиме вам у Telegram або Viber.</p>
+    </form>
+    <div class="contacts">
+      <div class="cbox"><h3>Адреса</h3><p>вул. Майстерна, 7</p><a class="lnk" href="https://www.google.com/maps">Прокласти маршрут</a></div>
+      <div class="cbox"><h3>Телефон і месенджери</h3><p><a class="lnk" href="tel:+380670000000">+38 (067) 000-00-00</a> · Viber · Telegram</p></div>
+      <div class="cbox"><h3>Графік роботи</h3>
+        <table class="hours" aria-label="Графік роботи"><tbody>
+          <tr data-d="1"><td>Понеділок</td><td>09:00–19:00</td></tr>
+          <tr data-d="2"><td>Вівторок</td><td>09:00–19:00</td></tr>
+          <tr data-d="3"><td>Середа</td><td>09:00–19:00</td></tr>
+          <tr data-d="4"><td>Четвер</td><td>09:00–19:00</td></tr>
+          <tr data-d="5"><td>П'ятниця</td><td>09:00–19:00</td></tr>
+          <tr data-d="6"><td>Субота</td><td>09:00–15:00</td></tr>
+          <tr data-d="0"><td>Неділя</td><td>вихідний</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Демо-концепт сайту для автосервісу. «Гараж №7» — вигадана назва; тексти, ціни й контакти умовні й замінюються на ваші.</div></footer>
+
+<a class="btn primary fab" href="tel:+380670000000">📞 Подзвонити</a>
+
+<script>
+(function(){
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Kiev',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var g=function(t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return parts[i].value;return '';};
+    var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')], m=(parseInt(g('hour'),10)%24)*60+parseInt(g('minute'),10);
+    var sch=function(x){return x===0?null:(x===6?[540,900]:[540,1140]);};
+    var row=document.querySelector('.hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+    var s=sch(d), dot=document.getElementById('dot'), t=document.getElementById('statusText');
+    var f=function(x){var h=Math.floor(x/60),mm=x%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;};
+    if(s&&m>=s[0]&&m<s[1]){dot.classList.add('open');t.textContent='Зараз відчинено, до '+f(s[1]);}
+    else{dot.classList.add('closed');var nd=d,ns=null,k=0;if(s&&m<s[0]){ns=s;}else{do{nd=(nd+1)%7;ns=sch(nd);k++;}while(!ns&&k<7);}
+      t.textContent='Зараз зачинено, відкриємося '+(nd===d?'сьогодні':(k===1?'завтра':'в понеділок'))+' о '+f(ns[0]);}
+  }catch(e){}
+  var f=document.getElementById('bookForm'), msg=document.getElementById('f-msg');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var n=document.getElementById('f-name').value.trim(), p=document.getElementById('f-phone').value.trim();
+    if(!n||!p){msg.textContent='Вкажіть, будь ласка, ім\'я та телефон.';return;}
+    msg.textContent='Дякуємо, '+n+'! Це демо, тож заявка нікуди не надіслана. На справжньому сайті майстер передзвонить вам за 15 хвилин.';});
+})();
+</script>
+</body>
+</html>
